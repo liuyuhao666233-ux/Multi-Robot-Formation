@@ -1,0 +1,11 @@
+[INFO] [1797335711.576631843] [formation_v3]: car1 first fix: 0.000,-0.000
+[INFO] [1797335711.577155037] [formation_v3]: car2 first fix: -1.200,0.850
+[INFO] [1797335711.577429072] [formation_v3]: car3 first fix: -1.200,-0.850
+[INFO] [1797335712.411555687] [formation_v3]: shared grid hits=51, free=6310, sources=[1, 2, 3], formation=column, route length=9.599m
+[INFO] [1797335712.411743958] [formation_v3]: rear_back t=0.82
+[INFO] [1797335720.357308021] [formation_v3]: front_center t=8.77
+[INFO] [1797335732.607491312] [formation_v3]: rear_center t=21.01
+[INFO] [1797335749.257791556] [formation_v3]: convoy t=37.64
+[INFO] [1797335788.707364743] [formation_v3]: restore_front t=77.08
+[INFO] [1797335802.007470744] [formation_v3]: restore_rear t=90.37
+[INFO] [1797335811.561224483] [formation_v3]: done t=99.93

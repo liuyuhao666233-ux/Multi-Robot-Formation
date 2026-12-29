@@ -1,0 +1,16 @@
+[INFO] [1798379873.720358545] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car1/imu (ignition.msgs.IMU) -> /car1/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[INFO] [1798379873.721982503] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/car1/cmd_vel (geometry_msgs/msg/Twist) -> /car1/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[INFO] [1798379873.722384025] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car1/odom (ignition.msgs.Odometry) -> /car1/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[INFO] [1798379873.722922981] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car2/imu (ignition.msgs.IMU) -> /car2/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[INFO] [1798379873.723089106] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/car2/cmd_vel (geometry_msgs/msg/Twist) -> /car2/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[INFO] [1798379873.723253722] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car2/odom (ignition.msgs.Odometry) -> /car2/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[INFO] [1798379873.723408829] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car3/imu (ignition.msgs.IMU) -> /car3/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[INFO] [1798379873.723574292] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/car3/cmd_vel (geometry_msgs/msg/Twist) -> /car3/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[INFO] [1798379873.723738758] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car3/odom (ignition.msgs.Odometry) -> /car3/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[INFO] [1798379878.243015600] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+Exception sending a multicast message:Network is unreachableException sending a multicast message:Network is unreachable
+
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+[INFO] [1798379879.830769121] [rclcpp]: signal_handler(SIGINT/SIGTERM)

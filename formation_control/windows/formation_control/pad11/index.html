@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三车编队 · DualSense</title>
+<style>
+*{box-sizing:border-box}body{margin:3% auto;max-width:1100px;background:#0b1420;color:#e3effa;font:16px/1.6 system-ui;padding:0 3%}header,nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}h1{font-size:28px;margin:0 auto 0 0}b{color:#57e4c0}small,p{color:#a5bdd2}article,nav{background:#142334;border:1px solid #2b4055;border-radius:16px;padding:16px;margin:16px 0}canvas{display:block;width:100%}button,select{font:inherit;color:white;border:1px solid #41617e;border-radius:9px;padding:8px 16px;background:#213852}button{background:#aa3647;cursor:pointer}section{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}section div{background:#142334;padding:14px;border-radius:12px}strong{font-size:22px}#status{margin-right:auto;color:#ffcf73}kbd{font:inherit;border:1px solid #435b72;border-radius:5px;padding:1px 6px;color:white} @media(max-width:660px){section{grid-template-columns:1fr}}
+#keys{gap:6px}#keys kbd{font-weight:600;padding:4px 12px;background:#182c40;color:#bcd2e6}#keys .on{color:#061f23;background:#61e8c7}#keys span{color:#a5bdd2;margin-left:8px}</style>
+<header><b>GAZEBO / 03</b><h1>键盘领航 · 自主跟随</h1><span id="link">连接中</span></header>
+<nav><select id="mode"><option value="ps">PS5 DualSense</option><option value="key" selected>键盘驾驶</option></select><span id="status">等待手柄</span><button id="stop">全车急停</button></nav>
+<p id="guide"></p><header id="keys"></header>
+<article><header><b>车辆轨迹</b><small>里程计估计 · 网格 1 m · 领车居中</small><span id="input"></span></header><canvas width="1050" height="400" id="map"></canvas></article>
+<section id="cars"></section>
+<p>保持此页聚焦。松开使能、切换窗口或通信超时会停止全车。恢复时先松开所有按键，再重新使能。仅用于仿真。</p>
+<script>
+const $=s=>document.getElementById(s),colors=['#61e8c7','#f8c960','#8fb3ff'],historyXY=[[],[],[]],keys=new Set()
+let key='',seq=0,epoch=0,held=false,busy=false,last=0,padId='',previous=-1,connected=false
+function send(a){return fetch('/input',{method:'POST',headers:{'X-Pad':'1','Content-Type':'application/json'},body:JSON.stringify(a),keepalive:true,signal:AbortSignal.timeout(500)}).then(r=>r.json())}
+function off(force=false){let active=key||held;key='';epoch++;held=true;keys.clear();if(force||active)send({op:'stop'}).catch(()=>{});$('status').textContent='已停止 · 松开后重新使能'}
+function guide(){ $('guide').innerHTML=$('mode').value==='ps'?'手柄接入后按任意键激活。摇杆回中，按住 <kbd>L1</kbd> 使能，<kbd>R2</kbd> 油门，<kbd>L2</kbd> 制动，左摇杆转向，<kbd>○</kbd> 急停。':'先按住空格，再按 W 前进。A / D 渐进转向，松开自动回正。S 制动，Shift 慢行，Esc 急停。'}
+guide()
+$('mode').onchange=()=>{off(true);guide();$('mode').blur()}
+$('stop').onclick=()=>off(true)
+for(let e of ['blur','gamepaddisconnected','pagehide'])window.addEventListener(e,()=>off(true))
+document.addEventListener('visibilitychange',()=>{if(document.hidden)off(true)})
+window.addEventListener('keydown',e=>{if(e.code==='Escape')off(true);if($('mode').value==='key'&&['Space','KeyA','KeyD','KeyW','KeyS','ShiftLeft','ShiftRight'].includes(e.code)){e.preventDefault();if(!e.repeat)keys.add(e.code)}})
+window.addEventListener('keyup',e=>{keys.delete(e.code);if(e.code==='Space'&&$('mode').value==='key')off(true)})
+function input(){
+ if($('mode').value==='key')return [keys.has('Space'),(keys.has('KeyW')?((keys.has('ShiftLeft')||keys.has('ShiftRight')) ? .54 : 1):0),!keys.has('KeyS')?0:1,Number(keys.has('KeyD'))-Number(keys.has('KeyA')),false]
+ const pads=Array.from(navigator.getGamepads?.()||[]).filter(p=>p&&p.connected&&p.mapping==='standard'&&p.buttons.length>=8)
+ let p=pads.find(p=>/054c|dualsense|wireless controller/i.test(p.id))||pads[0]
+ if(!p)return null
+ let id=p.id+p.index;if(padId&&id!==padId)off(true);padId=id
+ let x=p.axes[0],b=p.buttons
+ return [b[4].pressed,b[7].value,b[6].value,Math.sign(x)*Math.max(0,(Math.abs(x)-.10)/.90),b[1].pressed]
+}
+function draw(cars){
+ if(!cars.length)return
+ let c=$('map').getContext('2d'),x=v=>525+65*(v-cars[0][2]),y=v=>200-65*(v-cars[0][3])
+ if(cars[0][1]<previous)historyXY.forEach(a=>a.length=0);previous=cars[0][1]
+ c.clearRect(0,0,1050,400);c.fillStyle='#23374b'
+ for(let i=-9;i<=9;i++){c.fillRect(x(Math.floor(cars[0][2])+i),0,1,400);c.fillRect(0,y(Math.floor(cars[0][3])+i),1050,1)}
+ $('cars').innerHTML=cars.map((a,i)=>{
+ let h=historyXY[i];if(!h.length||Math.hypot(a[2]-h.at(-1)[0],a[3]-h.at(-1)[1])>.025)h.push(a.slice(2,4));if(h.length>900)h.shift()
+ c.beginPath();h.forEach(([u,v])=>c.lineTo(x(u),y(v)));c.strokeStyle=colors[i];c.lineWidth=2;c.stroke()
+ c.save();c.translate(x(a[2]),y(a[3]));c.rotate(-a[4]);c.fillStyle=colors[i];c.fillRect(-6,-9,36,18);c.fillStyle='#101824';c.fillRect(18,-7,5,14);c.restore()
+ return '<div><span style="color:'+colors[i]+'">'+['01 领航','02 跟随','03 跟随'][i]+'</span><br><strong>'+a[5].toFixed(2)+' m/s</strong><br><small>'+(i?'测距 '+a[6].toFixed(2)+' / 目标 '+(1.5+.27*a[5]).toFixed(2)+' m':'转角指令 '+(a[7]*180/Math.PI).toFixed(1)+'°')+'</small></div>'
+ }).join('')
+}
+async function poll(){
+ let now=performance.now();if(now-last>300&&key)off(true);last=now
+ let slow=keys.has('ShiftLeft')||keys.has('ShiftRight')
+ $('keys').innerHTML=$('mode').value==='key'?['Space','KeyW','KeyA','KeyS','KeyD','Shift'].map((k,i)=>'<kbd class="'+((k==='Shift'?slow:keys.has(k))?'on':'')+'">'+['空格','W','A','S','D','Shift'][i]+'</kbd>').join('')+'<span>'+(slow?'慢行 0.35':'直线 0.65 · 满舵 0.47')+' m/s</span>':''
+ let a=input(),focus=document.hasFocus()&&!document.hidden
+ let [hold,go,brake,turn,panic]=a||[false,0,0,0,false]
+ if(!focus||panic||!a||!hold){if(key||(held&&!hold))off(true);held=!!hold}
+ let arm=!!(connected&&hold&&!held&&focus&&!panic&&go<.05&&brake<.05&&Math.abs(turn)<.05)
+ if(hold&&!arm)held=true
+ $('input').textContent='油门 '+Math.round(100*go)+'%　制动 '+Math.round(100*brake)+'%'
+ if(busy)return
+ busy=true
+ if(arm)held=true
+ let e=epoch
+ try{
+ let r=await send(arm?{op:'arm'}:key?{op:'drive',key,seq:++seq,turn,go:brake>.04?0:go}:{op:'status'})
+ if(e!==epoch)return
+ connected=r.cars.length===3
+ if(arm&&r.key)key=r.key
+ else if(key&&!r.active)off(true)
+ $('link').textContent=connected?'● 三车在线':'等待仿真'
+ $('status').textContent=!focus?'请点击页面获取焦点':!a?'未检测到标准手柄':key?'已使能':held?'先松开使能，油门归零再按':'待命 · 按住使能键'
+ draw(r.cars)
+ }catch{connected=false;if(key||arm)off(true);$('link').textContent='连接中断'}finally{busy=false}
+}
+setInterval(poll,50)
+</script></html>

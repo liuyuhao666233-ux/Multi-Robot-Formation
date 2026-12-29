@@ -1,0 +1,3 @@
+libEGL warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+VMware: No 3D enabled (0, Success).
+libEGL warning: egl: failed to create dri2 screen

@@ -1,0 +1,16 @@
+﻿route,mode,run,peak_cm,mean_cm,p95_cm,gap_peak_cm,gap_mean_cm,back_min_m,back_mean_m,back_max_m
+random,history,run.Jc064G,30.38,8.86,23.48,23.51,7.23,0.82,0.82,0.82
+corner,history,run.K2N8aB,34.52,11.61,29.16,12.85,4.37,0.82,0.82,0.82
+circle,history,run.ReM59K,15.1,5.97,14.1,6.23,2.42,0.82,0.82,0.82
+eight,history,run.bm3xIQ,41.51,8.72,25.6,20.12,3.08,0.82,0.82,0.82
+equal_weight_mean,history,,30.38,8.79,23.09,15.68,4.28
+eight,fixed47,run.AwXWIZ,40.99,8.34,24.8,15.88,2.9,0.47,0.47,0.47
+random,fixed47,run.kTH2Kt,33.81,10.55,29.35,14.81,5.09,0.47,0.47,0.47
+circle,fixed47,run.lH7U9d,16.66,6.25,16.66,5.78,1.97,0.47,0.47,0.47
+corner,fixed47,run.tKTJM6,25.88,11.22,24.07,7.99,3.31,0.47,0.47,0.47
+equal_weight_mean,fixed47,,29.34,9.09,23.72,11.12,3.32
+random,adaptive,run.Ct6A0h,37.54,10.52,31.55,13.47,5.25,0.32,0.434,0.62
+circle,adaptive,run.EvZfWb,15.69,5.57,14.18,5.92,2.06,0.32,0.492,0.62
+corner,adaptive,run.iDqPya,23.52,9.86,22.4,7.29,3.07,0.32,0.479,0.62
+eight,adaptive,run.qtMv9w,39.29,7.59,22.11,14.99,2.91,0.32,0.518,0.62
+equal_weight_mean,adaptive,,29.01,8.38,22.56,10.42,3.32

@@ -1,0 +1,4 @@
+[INFO] [1797332839.476341695] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car1/scan (ignition.msgs.LaserScan) -> /car1/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[INFO] [1797332839.478657817] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car2/scan (ignition.msgs.LaserScan) -> /car2/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[INFO] [1797332839.478903199] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car3/scan (ignition.msgs.LaserScan) -> /car3/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[INFO] [1797332844.620182296] [rclcpp]: signal_handler(SIGINT/SIGTERM)

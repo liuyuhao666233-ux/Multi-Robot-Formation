@@ -1,0 +1,24 @@
+.15 0 1.5
+Valid.
+run.jzT345
+exit=0
+.15 .27 1.5
+Valid.
+run.RtOcQ9
+exit=0
+.15 .25 1.5
+Valid.
+run.UFw8ed
+exit=0
+.15 0 1.6755
+Valid.
+run.rkLGf0
+exit=0
+.30 0 1.5
+exit=1
+.30 .27 1.5
+exit=1
+.30 .25 1.5
+exit=1
+.30 0 1.6755
+exit=1

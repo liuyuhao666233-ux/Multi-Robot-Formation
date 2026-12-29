@@ -1,0 +1,12 @@
+scene corridor completed True last phase restore_rear duration 99.86
+map occupied cells 51 free cells 6261 sources [1, 2, 3] chosen formation column route length 9.599
+min center 1.24 inter-car circle clearance 0.59 obstacle clearance 0.701
+final x 9.607 8.436 8.336 triangle error 0.019 0.062 heading error deg 1.8 0.09
+scan stops 0 separation interventions 0 truth samples 2783
+rear_back 0.82 8.7 max estimated tracking error 1.916
+front_center 8.81 20.94 max estimated tracking error 0.949
+rear_center 21.05 37.6 max estimated tracking error 0.871
+convoy 37.71 77.01 max estimated tracking error 0.069
+restore_front 77.11 90.3 max estimated tracking error 0.916
+restore_rear 90.41 99.86 max estimated tracking error 2.066
+No contact event audit. Planning uses initial map; unknown cells are allowed with penalty. Full-beam variant updates map without replanning.

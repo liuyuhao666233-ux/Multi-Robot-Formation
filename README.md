@@ -10,3 +10,8 @@
 5. 笔记本复核环境、控制逻辑和数据后再合并。每次接手先查看 [任务](TASKS.md)。
 
 本项目与 Jetson 迷宫竞速工程独立。首个可复现基线以实际仿真记录为准。
+
+
+## 2026-12-29 导入基线
+
+上文为建库时的约定。当前分支已经导入 [编队工程](formation_control/README.md)。接手请读 [中文交接文档](formation_control/docs/交接文档.md) 和 [五车实验复核](experiments/gazebo-baseline.md)。仅用于仿真。

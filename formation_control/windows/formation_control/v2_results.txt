@@ -1,0 +1,22 @@
+done True last controller t 99.96000000000001 truth samples 2779
+overall mean/max 0.175 0.697 minimum center 0.948 circle clearance 0.298
+guard scaled samples 0
+triangle_straight mean/max 0.0 0.0
+triangle_turn mean/max 0.034 0.133
+to_column mean/max 0.058 0.249
+column mean/max 0.101 0.18
+to_line mean/max 0.317 0.697
+line mean/max 0.336 0.491
+column final 3s mean by follower 0.023 0.177
+line final 3s mean by follower 0.491 0.18
+truth rate 27.80 Hz; maximum gap 0.036 s
+car1: pose RMSE 0.058m, max 0.063m, heading mean 0.01deg, max 0.14deg
+car2: pose RMSE 0.371m, max 0.759m, heading mean 0.05deg, max 0.96deg
+car3: pose RMSE 0.197m, max 0.309m, heading mean 0.03deg, max 0.61deg
+closest sample at 88.03s, center 0.948m, circle clearance 0.298m
+Contact events not measured; no claim of certified collision safety.
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK

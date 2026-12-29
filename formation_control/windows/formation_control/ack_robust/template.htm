@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三车编队 · 第九轮</title>
+<style>
+*{box-sizing:border-box}body{margin:3% auto;padding:0 3%;max-width:1130px;background:#101923;color:#e4edf5;font:15px/1.6 system-ui}header,section{display:flex;align-items:center;gap:15px;flex-wrap:wrap}h1{font-size:clamp(21px,3vw,32px);margin:6px 0}small,p{color:#a7bacc}b{color:#50d9c1}article{background:#162433;border:1px solid #2c4052;padding:18px;border-radius:16px;margin:18px 0}canvas{width:100%;display:block}input{flex:1;accent-color:#50d9c1}button,select{color:inherit;background:#21394b;border:1px solid #42647b;border-radius:8px;padding:9px 15px}button{cursor:pointer}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{padding:8px;border-bottom:1px solid #2c4052}td:first-child,th:first-child{text-align:left}th{color:#9bb5c9;font-weight:400}tr.active{background:#243d50}em{color:#ffae7c;font-style:normal}output{min-width:80px}
+</style>
+<header><b>GAZEBO　/　09</b><h1>短时失去前车观测，预测有用吗？</h1></header>
+<p>随机曲线 37　·　目标车距 1.50 m　·　测距噪声 σ 1.5 cm　·　速度延迟 150 ms　·　丢包概率 20%</p>
+<article><section><select id="pick"></select><b>● 领车</b><span style="color:#f6c861">● 2 号车</span><span style="color:#8bbaff">● 3 号车</span><span id="state"></span></section>
+<canvas id="map" width="1100" height="420"></canvas>
+<section><button id="play">播放</button><input type="range" id="bar" min="0" step=".01"><output id="stamp"></output></section>
+<small>上图为世界坐标实测轨迹，下图为两组相邻车距中较大的绝对误差。橙带为人为屏蔽雷达的时段，曲线终点对应最后共同记录。</small></article>
+<article style="overflow:auto"><b id="score"></b><table><thead><tr><th>工况</th><th>结果</th><th>恢复次数</th><th>遮挡测距 MAE</th><th>最大车距误差</th><th>尾车最大偏差</th><th>实测丢包率</th></tr></thead><tbody id="rows"></tbody></table>
+<p>误差单位为厘米。每次屏蔽 0.20 秒，统计后 0.10 秒的测距绝对误差均值。两辆跟车各恢复三次共六次。中断记录仅显示已采集的数据，不计入全程峰值比较。无注入复测使用第八轮程序。</p></article>
+<script>
+const data=DATASET,$=x=>document.getElementById(x),ctx=$('map').getContext('2d'),bar=$('bar'),pick=$('pick'),cm=x=>x==null?'—':(100*x).toFixed(2);
+let running=false,prev=0,track,idx;
+data.forEach(([a,r],i)=>{
+let name=a[2]=='clean'?'无注入':a[1]+(a[2]=='1'?' · 预测':' · 不预测');
+pick.add(new Option(name,i));
+$('rows').insertAdjacentHTML('beforeend','<tr><td>'+name+'</td><td>'+(a[3]?'<b>完成</b>':'<em>中断 '+a[4].toFixed(1)+' s</em>')+'</td><td>'+(a[2]=='clean'?'—':a[10]+'/6')+'</td><td>'+cm(a[7])+'</td><td>'+cm(a[6])+'</td><td>'+cm(a[5])+'</td><td>'+(a[11]?(100*a[12]/a[11]).toFixed(1)+'%':'—')+'</td></tr>')})
+$('score').textContent=['1','0'].map(g=>{let s=data.filter(([a])=>a[2]==g);return (g=='1'?'预测开启 ':'预测关闭 ')+s.filter(([a])=>a[3]).length+'/'+s.length+' 完成'}).join('　　 ')
+function draw(){
+let t=+bar.value,j=track.findIndex(x=>x[0]>=t);if(j<0)j=track.length-1;
+let x=track[j],c=ctx,X=u=>345+28*u,Y=v=>301-28*v;
+c.clearRect(0,0,1100,420);c.font='17px system-ui';
+function line(arr,color,width){c.beginPath();arr.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=color;c.lineWidth=width;c.stroke()}
+for(let u=-4;u<21;u+=2)line([[X(u),10],[X(u),317]],'#243749',1)
+for(let v=0;v<11;v+=2)line([[X(-4),Y(v)],[X(20),Y(v)]],'#243749',1)
+line(track.map(p=>[X(p[1]),Y(p[2])]),'#44596a',3);
+['#50d9c1','#f6c861','#8bbaff'].forEach((color,i)=>{
+let k=1+i*3;line(track.slice(0,j+1).map(p=>[X(p[k]),Y(p[k+1])]),color,2);
+c.save();c.translate(X(x[k]),Y(x[k+1]));c.rotate(-x[k+2]);c.fillStyle=color;c.fillRect(-4,-5,18,10);c.fillStyle='#101923';c.fillRect(8,-4,3,8);c.restore()})
+let T=t=>115+t*21;
+if(data[idx][0][2]!='clean')for(let b of [6,15,19]){c.fillStyle='#ffac7066';c.fillRect(T(b),324,4.2,78)}
+c.fillStyle='#b2c7db';c.fillText('车距误差',6,348);c.fillText(cm(x[10])+' cm',6,379)
+line([[115,402],[1070,402]],'#4e6475',1)
+let scale=76/Math.max(.15,...track.map(p=>p[10]));
+line(track.map(p=>[T(p[0]),402-scale*p[10]]),'#6bb9f2',2);line([[T(t),320],[T(t),405]],'#efffff',2);
+$('stamp').textContent=t.toFixed(2)+' s';$('state').textContent=data[idx][0][2]!='clean'&&[6,15,19].some(b=>t>=b&&t<b+.2)?'雷达屏蔽中':''
+}
+function stop(){running=false;$('play').textContent='播放'}
+function select(){stop();idx=+pick.value;track=data[idx][1];bar.max=track.at(-1)[0];bar.value=bar.max;[...$('rows').children].forEach((r,i)=>r.className=i==idx?'active':'');draw()}
+function tick(now){if(!running)return;bar.value=Math.min(+bar.max,+bar.value+(now-prev)/1000);prev=now;draw();if(+bar.value>=+bar.max-.011)stop();else requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(running)return stop();if(+bar.value>=+bar.max-.011)bar.value=0;running=true;prev=performance.now();$('play').textContent='暂停';requestAnimationFrame(tick)}
+bar.oninput=draw;pick.onchange=select;pick.value=data.findIndex(([a])=>a[2]=='1'&&a[3]);select()
+</script></html>

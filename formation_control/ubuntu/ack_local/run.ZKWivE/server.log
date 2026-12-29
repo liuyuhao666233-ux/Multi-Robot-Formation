@@ -1,0 +1,1 @@
+[1;31m[Err] [JointFeatures.cc:175] [0m[1;31mVelocity control does not respect positional limits of [0m[1;31mjoints if these joints do not have an effort limit. Please, [0m[1;31mset min and max effort for joint [[0m[1;31msteerl[0m[1;31m] to values about -1e6 and 1e6 (or higher if working with [0m[1;31mheavy links).[0m[1;31m[0m

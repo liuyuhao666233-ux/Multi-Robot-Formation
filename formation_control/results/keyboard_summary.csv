@@ -1,0 +1,7 @@
+mode,run,mean_cm,peak_cm,dynamic_gap_peak_cm,leader_max_step_deg
+original,run.PzE4oh,19.212,55.704,22.906,26
+smooth,run.5Ruacm,19.138,59.312,25.479,3.6
+long,run.hy5H1b,13.426,39.671,6.931,3.6
+turn,run.zQiWvR,6.638,19.194,6.916,3.6
+extended,run.3M1X17,9.022,31.445,6.580,3.6
+predict,run.tlfzLR,8.342,21.515,7.042,3.6

@@ -1,0 +1,3 @@
+history run.6HICnu [641, 641, 641] end_pos_errors 0.0869 0.1066 0.1387 track 0.0464 0.1092 gap 1.4904 1.549 final_v [0.0, 0.0, 0.0]
+imu run.xGo2z1 [641, 641, 641] end_pos_errors 0.086 0.0803 0.0697 track 0.1572 0.2926 gap 1.463 1.5299 final_v [0.0, 0.0, 0.0]
+raw run.t7QLIJ [641, 641, 641] end_pos_errors 1.286 0.9724 0.7647 track 0.2341 0.3892 gap 1.472 1.5798 final_v [0.0, 0.0, 0.0]

@@ -1,0 +1,24 @@
+raw_odometry run.rYKXSg completed=True min separation=0.675m
+ overall mean 0.416m max 1.079m
+  triangle_straight mean 0.000m max 0.000m
+  triangle_turn mean 0.192m max 0.447m
+  to_column mean 0.496m max 1.079m
+  column mean 0.635m max 1.040m
+  to_line mean 0.548m max 0.986m
+  line mean 0.599m max 0.825m
+truth_feedback run.VqlSfj completed=True min separation=0.723m
+ overall mean 0.133m max 1.014m
+  triangle_straight mean 0.000m max 0.000m
+  triangle_turn mean 0.090m max 0.205m
+  to_column mean 0.205m max 0.541m
+  column mean 0.151m max 0.637m
+  to_line mean 0.276m max 1.014m
+  line mean 0.006m max 0.036m
+calibrated_odometry run.1SZn7p completed=True min separation=0.592m
+ overall mean 0.222m max 0.609m
+  triangle_straight mean 0.000m max 0.000m
+  triangle_turn mean 0.105m max 0.232m
+  to_column mean 0.228m max 0.609m
+  column mean 0.272m max 0.554m
+  to_line mean 0.322m max 0.496m
+  line mean 0.376m max 0.403m

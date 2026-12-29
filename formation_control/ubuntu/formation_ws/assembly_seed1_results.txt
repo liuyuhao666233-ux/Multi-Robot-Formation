@@ -1,0 +1,7 @@
+mode assembly completed True duration 17.34 truth samples 482
+min center 1.476 circle clearance 0.826 guard scaled samples 0 fully stopped samples 0
+first slot error m 2.923 2.268 heading deg 0.0 0.01
+final slot error m 0.021 0.023 heading deg 4.1 4.15
+last 3s mean slot error 0.021 0.023
+initial true xy 0.0 0.0 -3.638 2.463 -2.883 -2.37
+No contact event audit; sample-based conservative clearance only.

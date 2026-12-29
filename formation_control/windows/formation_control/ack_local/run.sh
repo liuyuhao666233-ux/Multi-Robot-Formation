@@ -1,0 +1,23 @@
+#!/bin/bash
+set -eo pipefail
+cd "$(dirname "$0")"
+source /opt/ros/humble/setup.bash
+exec 9>.lock
+flock -n 9 || exit 1
+export ROS_DOMAIN_ID=87 IGN_PARTITION=convoy87
+ign sdf -k convoy.sdf
+out=$(mktemp -d run.XXXXXX)
+echo "$out"
+pids=()
+trap 'for p in "${pids[@]}"; do kill "$p" 2>/dev/null || true; done' EXIT
+ign gazebo -s -r convoy.sdf >"$out/server.log" 2>&1 & pids+=($!)
+args=()
+for i in 1 2 3;do args+=("/car$i/cmd_vel@geometry_msgs/msg/Twist]ignition.msgs.Twist" "/car$i/odom@nav_msgs/msg/Odometry[ignition.msgs.Odometry");done
+/opt/ros/humble/lib/ros_gz_bridge/parameter_bridge "${args[@]}" >"$out/bridge.log" 2>&1 & pids+=($!)
+if [[ $1 == --gui ]];then ign gazebo -g & pids+=($!);fi
+sleep 4
+sleep 2
+python3 truth.py "$out/truth.csv" >"$out/truth.log" 2>&1 & pids+=($!)
+sleep 1
+for i in 1 2 3;do python3 node.py "$i" >"$out/$i.csv" & pids+=($!);done
+for p in "${pids[@]: -3}";do wait "$p";done

@@ -1,0 +1,7 @@
+[INFO] [1797319693.144962489] [formation_controller]: triangle_straight t=0.00
+[INFO] [1797319703.187925580] [formation_controller]: triangle_turn t=10.06
+[INFO] [1797319713.187984535] [formation_controller]: to_column t=20.06
+[INFO] [1797319725.187944084] [formation_controller]: column t=32.03
+[INFO] [1797319733.187932555] [formation_controller]: to_line t=40.05
+[INFO] [1797319747.187951946] [formation_controller]: line t=54.03
+[INFO] [1797319757.187898178] [formation_controller]: done t=64.02

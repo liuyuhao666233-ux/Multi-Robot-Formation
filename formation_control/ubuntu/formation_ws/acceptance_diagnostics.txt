@@ -1,0 +1,21 @@
+raw: sampled min center 0.675 m at 49.00s; circle clearance 0.025 m; 0.20m target: FAIL
+  triangle_turn peak 0.447 m; 0.30m target: FAIL
+  to_column peak 1.079 m; 0.30m target: FAIL
+  to_line peak 0.986 m; 0.30m target: FAIL
+  column final 3s mean each follower 0.273/0.985m; 0.10m target: FAIL
+  line final 3s mean each follower 0.371/0.824m; 0.10m target: FAIL
+  Full acceptance: NOT ESTABLISHED (single run, ~10Hz truth, no contact audit).
+truth_reference: sampled min center 0.723 m at 47.28s; circle clearance 0.073 m; 0.20m target: FAIL
+  triangle_turn peak 0.205 m; 0.30m target: PASS
+  to_column peak 0.541 m; 0.30m target: FAIL
+  to_line peak 1.014 m; 0.30m target: FAIL
+  column final 3s mean each follower 0.001/0.450m; 0.10m target: FAIL
+  line final 3s mean each follower 0.001/0.000m; 0.10m target: PASS
+  Full acceptance: NOT ESTABLISHED (single run, ~10Hz truth, no contact audit).
+calibrated: sampled min center 0.592 m at 48.89s; circle clearance -0.058 m; 0.20m target: FAIL
+  triangle_turn peak 0.232 m; 0.30m target: PASS
+  to_column peak 0.609 m; 0.30m target: FAIL
+  to_line peak 0.496 m; 0.30m target: FAIL
+  column final 3s mean each follower 0.047/0.493m; 0.10m target: FAIL
+  line final 3s mean each follower 0.366/0.390m; 0.10m target: FAIL
+  Full acceptance: NOT ESTABLISHED (single run, ~10Hz truth, no contact audit).

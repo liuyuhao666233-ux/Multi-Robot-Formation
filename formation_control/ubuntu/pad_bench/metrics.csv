@@ -1,0 +1,7 @@
+mode,run,avg_cm,peak_cm,gap_peak_cm,lead_max_step_deg,follower_total_deg,tail_total_deg,tail_peak_steer_deg,tail_peak_rate_dps
+extended,run.3M1X17,9.022,31.445,6.58,3.6,119.447,91.089,17.22,31.606
+turn,run.zQiWvR,6.638,19.194,6.916,3.6,76.426,45.922,8.935,16.359
+predict,run.tlfzLR,8.342,21.515,7.042,3.6,142.706,105.641,11.4,38.526
+original,run.PzE4oh,19.212,55.704,22.906,26.0,190.337,169.166,25.66,55.185
+smooth,run.5Ruacm,19.138,59.312,25.479,3.6,189.412,171.831,25.688,62.813
+long,run.hy5H1b,13.426,39.671,6.931,3.6,119.5,93.681,16.204,32.324

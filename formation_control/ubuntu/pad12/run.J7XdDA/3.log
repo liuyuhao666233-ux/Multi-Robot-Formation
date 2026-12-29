@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/liu/pad12/car.py", line 112, in <module>
+    if t0 is not None or time.monotonic()-start>20:raise RuntimeError(f"lost local target car{i}, time={p[4]}, seen={seen}")
+RuntimeError: lost local target car3, time=38.32, seen=37.951

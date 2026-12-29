@@ -1,0 +1,13 @@
+route,mode,run,duration_s,max_control_interval_s,final_motion_m,tail_mean_m,tail_p95_m,gap_mean_m,radar2_mae_m,radar3_mae_m
+circle,lidar,run.EMdncn,35.0,0.06,0.0,0.06741,0.15099,0.03096,0.02252,0.02301
+corner,imu,run.HjP2Fi,35.0,0.06,0.0,0.12767,0.24855,0.02907
+random,history,run.Jc064G,41.0,0.06,0.0,0.08855,0.23481,0.07228
+corner,history,run.K2N8aB,35.0,0.06,0.0,0.11607,0.29164,0.04373
+circle,history,run.ReM59K,35.0,0.06,0.0,0.05967,0.14096,0.02416
+circle,imu,run.WDM02o,35.0,0.06,0.0,0.05329,0.13417,0.01669
+eight,history,run.bm3xIQ,53.0,0.06,0.0,0.08721,0.25601,0.03082
+random,imu,run.fRFSGF,41.0,0.06,0.0,0.10876,0.28894,0.02613
+random,lidar,run.kWUzfF,41.0,0.06,0.0,0.10727,0.29706,0.04637,0.02411,0.02452
+eight,lidar,run.syvw6B,53.0,0.06,0.0,0.0748,0.17631,0.03497,0.02382,0.02392
+corner,lidar,run.uG23y4,35.0,0.06,0.0,0.13197,0.28897,0.05291,0.02321,0.02351
+eight,imu,run.ztnTkz,53.0,0.06,0.0,0.07985,0.3391,0.05341

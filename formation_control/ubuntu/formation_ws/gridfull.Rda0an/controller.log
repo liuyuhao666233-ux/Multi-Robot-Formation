@@ -1,0 +1,6 @@
+[INFO] [1797335817.091351847] [formation_v3]: car2 first fix: -1.200,0.850
+[INFO] [1797335817.091784439] [formation_v3]: car3 first fix: -1.200,-0.850
+[INFO] [1797335817.092860910] [formation_v3]: car1 first fix: 0.000,-0.000
+[INFO] [1797335818.015402246] [formation_v3]: shared grid hits=0, free=6862, sources=[1, 2, 3], formation=triangle, route length=9.606m
+[INFO] [1797335818.015572051] [formation_v3]: triangle_travel t=0.85
+[INFO] [1797335853.883048346] [formation_v3]: done t=36.14

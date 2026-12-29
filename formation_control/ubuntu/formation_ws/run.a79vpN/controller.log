@@ -1,0 +1,5 @@
+[INFO] [1797330098.520073564] [formation_v3]: car1 first fix: 0.000,-0.000
+[INFO] [1797330098.520682942] [formation_v3]: car2 first fix: -1.200,0.850
+[INFO] [1797330098.520855026] [formation_v3]: car3 first fix: -1.200,-0.850
+[INFO] [1797330098.557990245] [formation_v3]: triangle_straight t=0.00
+[ERROR] [1797330101.959661046] [formation_v3]: Odometry, IMU or NavSat missing/stale

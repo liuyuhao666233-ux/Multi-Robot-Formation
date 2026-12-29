@@ -1,0 +1,13 @@
+done True last phase restore_rear duration 110.5 truth samples 3082
+min inter-car center 1.242 conservative inter-car clearance 0.593 min obstacle clearance 0.814
+scan stops 0 separation interventions 0
+final true x 10.436 9.265 9.171 final triangle slot errors 0.032 0.068
+final heading errors deg 0.92 1.35
+progress 11.741775209374554
+rear_back 0.0 8.09 max estimated target error 1.959
+front_center 8.19 19.96 max estimated target error 0.939
+rear_center 20.06 35.19 max estimated target error 0.852
+convoy 35.29 87.31 max estimated target error 0.117
+restore_front 87.41 100.37 max estimated target error 0.921
+restore_rear 100.47 110.5 max estimated target error 2.096
+Sampled geometry audit only; no contact event count; no certification.

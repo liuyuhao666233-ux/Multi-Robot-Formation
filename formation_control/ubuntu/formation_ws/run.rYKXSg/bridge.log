@@ -1,0 +1,58 @@
+[INFO] [1797319689.292816827] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/car1/cmd_vel (geometry_msgs/msg/Twist) -> /car1/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[INFO] [1797319689.305084582] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car1/odom (ignition.msgs.Odometry) -> /car1/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[INFO] [1797319689.399113375] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/car2/cmd_vel (geometry_msgs/msg/Twist) -> /car2/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[INFO] [1797319689.399703065] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car2/odom (ignition.msgs.Odometry) -> /car2/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[INFO] [1797319689.400058245] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/car3/cmd_vel (geometry_msgs/msg/Twist) -> /car3/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[INFO] [1797319689.500809997] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car3/odom (ignition.msgs.Odometry) -> /car3/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[INFO] [1797319693.146275197] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+[INFO] [1797332711.754627608] [rclcpp]: signal_handler(SIGINT/SIGTERM)

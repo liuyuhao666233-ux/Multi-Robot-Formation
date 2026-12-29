@@ -1,0 +1,5 @@
+Web server http://127.0.0.1:8765
+[INFO] [1798368580.872262919] [formation_v3]: car1 first fix: 0.000,-0.000
+[INFO] [1798368580.872689384] [formation_v3]: car2 first fix: -1.200,0.850
+[INFO] [1798368580.872966418] [formation_v3]: car3 first fix: -1.200,-0.850
+[INFO] [1798368612.261034501] [formation_v3]: rear_back t=0.00

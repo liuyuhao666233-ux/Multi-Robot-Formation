@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>三车编队 · 实验回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#e8eff5;font-family:"Microsoft YaHei",sans-serif}header{padding:18px 28px;background:#192630;display:flex;align-items:center;justify-content:space-between}h1{font-size:23px;margin:0}small{color:#a8bac8}main{max-width:1250px;margin:auto;padding:20px}canvas{width:100%;height:66vh;background:#e9eff2;border-radius:12px;display:block}nav{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}button,select{background:#263c4c;border:1px solid #486171;color:white;padding:10px 17px;border-radius:7px;font-size:15px;cursor:pointer}button.active{background:#176e91}#progress{width:100%;accent-color:#42b7e9}#info{display:flex;justify-content:space-between;margin:12px 0;font-size:16px}.legend{display:flex;gap:24px;margin:10px 0;color:#bdcbd4}#note{font-size:13px;color:#adc2cf}
+</style><header><h1>三车自主编队 · Gazebo 实验数据回放</h1><small>V3 / 独立真实位置记录</small></header>
+<main><nav><button id="b0" class="active">① 行驶与队形变换</button><button id="b1">② 随机位置自主集合</button><button id="b2">③ 预测性停车压力实验</button></nav>
+<canvas id="cv"></canvas><div class="legend"><span style="color:#63baff">● 1号 领航车</span><span style="color:#72e19b">● 2号 跟随车</span><span style="color:#ffb36a">● 3号 跟随车</span></div>
+<div id="info"><span id="phase"></span><span id="metric"></span><span id="clock"></span></div><input id="progress" type="range" min="0" max="1000" value="0"><nav><button id="toggle">暂停</button><button id="restart">重新播放</button><select id="speed"><option value="1">1× 实时</option><option value="2" selected>2× 速度</option><option value="4">4× 速度</option></select></nav>
+<p id="note">这是既有 Gazebo 实验中记录的实际车体位姿二维回放，不是实时 Gazebo 画面。车辆外形按仿真尺寸示意；坐标单位为米。</p></main>
+<script src="replay-data.js"></script><script>
+const cv=document.querySelector('#cv'),ctx=cv.getContext('2d'),colors=['#1687d2','#159f58','#e77722'];
+let ds=0,t=0,playing=true,last=performance.now(),rows,bounds;
+const $=id=>document.getElementById(id);
+function select(i){ds=i;rows=DATA[i].rows;t=0;playing=true;last=performance.now();let xs=[],ys=[];for(const r of rows)for(let k=0;k<3;k++){xs.push(r[2+3*k]);ys.push(r[3+3*k])}bounds=[Math.min(...xs)-1.1,Math.max(...xs)+1.1,Math.min(...ys)-1.1,Math.max(...ys)+1.1];for(let k=0;k<3;k++)$('b'+k).classList.toggle('active',k===i);$('toggle').textContent='暂停';}
+for(let i=0;i<3;i++)$('b'+i).onclick=()=>select(i);
+$('toggle').onclick=()=>{playing=!playing;$('toggle').textContent=playing?'暂停':'继续';last=performance.now()};
+$('restart').onclick=()=>select(ds);
+$('progress').oninput=e=>{t=+e.target.value/1000*rows.at(-1)[0];last=performance.now()};
+function phase(t){if(ds===1)return t<rows.at(-1)[0]-3?'自主集合 · 跟随车向目标位置移动':'自主集合 · 稳定保持';if(ds===2)return t<1.6?'相向运动 · 风险接近':'预测性锁存停车 · 保持安全间距';return t<10?'三角队形 · 直线':t<20?'三角队形 · 转弯':t<44?'三角形 → 纵队':t<54?'纵队 · 行驶':t<88?'纵队 → 横队':'横队 · 行驶'}
+function draw(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(playing){t+=dt*+$('speed').value;if(t>=rows.at(-1)[0]){t=rows.at(-1)[0];playing=false;$('toggle').textContent='继续';}}let i=0,hi=rows.length-1;while(i<hi){let m=(i+hi+1)>>1;if(rows[m][0]<=t)i=m;else hi=m-1}let r=rows[i];let w=cv.clientWidth,h=cv.clientHeight,dpr=devicePixelRatio||1;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+const [xmin,xmax,ymin,ymax]=bounds,s=Math.min((w-70)/(xmax-xmin),(h-60)/(ymax-ymin));const X=x=>w/2+(x-(xmin+xmax)/2)*s,Y=y=>h/2-(y-(ymin+ymax)/2)*s;
+ctx.strokeStyle='#ccd8dd';ctx.lineWidth=1;ctx.font='11px sans-serif';ctx.fillStyle='#697d8a';for(let x=Math.ceil(xmin);x<=xmax;x++){ctx.beginPath();ctx.moveTo(X(x),Y(ymin));ctx.lineTo(X(x),Y(ymax));ctx.stroke();ctx.fillText(x+'m',X(x)+3,Y(ymin)+14)}for(let y=Math.ceil(ymin);y<=ymax;y++){ctx.beginPath();ctx.moveTo(X(xmin),Y(y));ctx.lineTo(X(xmax),Y(y));ctx.stroke();ctx.fillText(y+'m',X(xmin)-29,Y(y)-4)}
+for(let k=0;k<3;k++){ctx.strokeStyle=colors[k];ctx.globalAlpha=.65;ctx.lineWidth=2.5;ctx.beginPath();for(let j=0;j<=i;j+=2){let a=rows[j],x=X(a[2+3*k]),y=Y(a[3+3*k]);if(!j)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();ctx.globalAlpha=1;}
+ctx.strokeStyle='#66808c';ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(X(r[2]),Y(r[3]));ctx.lineTo(X(r[5]),Y(r[6]));ctx.moveTo(X(r[2]),Y(r[3]));ctx.lineTo(X(r[8]),Y(r[9]));ctx.stroke();ctx.setLineDash([]);
+for(let k=0;k<3;k++){let x=X(r[2+3*k]),y=Y(r[3+3*k]),a=r[4+3*k];ctx.save();ctx.translate(x,y);ctx.rotate(-a);ctx.fillStyle=colors[k];ctx.fillRect(-.22*s,-.14*s,.44*s,.28*s);ctx.fillStyle='#20262c';for(let u of [-.16,.16])for(let v of [-.18,.18])ctx.fillRect((u-.075)*s,(v-.0275)*s,.15*s,.055*s);ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(.19*s,0);ctx.lineTo(.05*s,-.065*s);ctx.lineTo(.05*s,.065*s);ctx.fill();ctx.restore();ctx.fillStyle='#172630';ctx.font='bold 14px sans-serif';ctx.fillText('车 '+(k+1),x+8,y-18);}
+$('phase').textContent=phase(t);$('metric').textContent='最小中心间距：'+r[1].toFixed(2)+' m';$('clock').textContent=t.toFixed(1)+' / '+rows.at(-1)[0].toFixed(1)+' s';$('progress').value=1000*t/rows.at(-1)[0];requestAnimationFrame(draw)}
+select(0);requestAnimationFrame(draw);
+</script></html>

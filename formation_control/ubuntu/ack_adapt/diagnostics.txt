@@ -1,0 +1,9 @@
+run.AwXWIZ fixed47 eight 4 yaw 360.18 closure 0.187
+run.AwXWIZ fixed47 eight 22 yaw -360.8 closure 0.438
+run.EvZfWb adaptive circle 4 yaw 359.86 closure 0.179
+run.ReM59K history circle 4 yaw 360.12 closure 0.18
+run.bm3xIQ history eight 4 yaw 359.77 closure 0.19
+run.bm3xIQ history eight 22 yaw -360.24 closure 0.439
+run.lH7U9d fixed47 circle 4 yaw 359.96 closure 0.191
+run.qtMv9w adaptive eight 4 yaw 360.18 closure 0.186
+run.qtMv9w adaptive eight 22 yaw -360.98 closure 0.44

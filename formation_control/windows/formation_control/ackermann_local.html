@@ -1,0 +1,63 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>三车纵队实验</title>
+<style>body{background:#0b1724;color:#edfafb;font:16px system-ui;margin:4% auto;width:min(94%,1080px)}header,nav,section{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}h1{font-size:26px}small,p{color:#9db6c6}canvas{width:100%;background:#122636;border-radius:14px;margin:18px 0}button,select{background:#234359;color:white;padding:11px 18px;border:0;border-radius:7px;font-size:15px;cursor:pointer}button:first-of-type{background:#65e5c8;color:#052735}article{flex:1;min-width:200px;background:#152c40;padding:16px;border-radius:10px;line-height:2}b{font-size:20px}input{width:100%;accent-color:#65e5c8}</style>
+<header><h1>三车纵队 · 局部跟随</h1><small>前轮转向　后轮驱动　/　运动学仿真</small></header>
+<nav><select id=scene><option>S 弯</option><option>直行</option><option>左转</option><option>停车再起步</option></select><button id=play>暂停</button><button id=reset>重新开始</button><button id=save>导出 CSV</button><span id=clock></span></nav>
+<canvas width=1200 height=500 id=road></canvas><input aria-label="仿真时间" id=seek type=range min=0 max=600 value=0><section id=stats></section>
+<p>信息传递　1 号 → 2 号 → 3 号　｜　目标后轴间距 1.50 m　｜　轴距 0.36 m</p>
+<details><summary>查看控制方法与假设</summary><p>跟随车只测量紧邻前车后轴的距离 d、相对方位 α，并接收前车速度。后轴速度指令为前车速度 + 0.9 × (d − 1.5)，限制在 0～0.95 m/s。纯追踪转角为 atan(2 × 轴距 × sin α / d)，等效转角限制 ±28°。前轮按阿克曼几何分别偏转，后轴驱动，不支持原地转向。假设无侧滑、无通信延迟、测量准确。车距按直线测量，弯道可能偏离前车轨迹。初始间距为 1.70 和 1.35 m。</p></details>
+<script>
+const L=.36,W=.28,D=1.5,h=.05,clip=(x,m)=>Math.max(-m,Math.min(m,x)),rad=Math.PI/180
+function follow(d,a,v){
+ return [Math.max(0,Math.min(.95,v+.9*(d-D))),clip(Math.atan(2*L*Math.sin(a)/d),28*rad)]
+}
+function sense(p,q){
+ let x=q.x-p.x,y=q.y-p.y
+ return follow(Math.hypot(x,y),Math.atan2(y,x)-p.a,q.v)
+}
+function drive(p,[v,delta]){
+ v=p.v+clip(v-p.v,.6*h)
+ delta=p.delta+clip(delta-p.delta,60*rad*h)
+ let da=h*v*Math.tan(delta)/L
+ return {x:p.x+h*v*Math.cos(p.a+da/2),y:p.y+h*v*Math.sin(p.a+da/2),a:p.a+da,v,delta}
+}
+function simulate(mode){
+ let rows=[[0,-1.7,-3.05].map(x=>({x,y:0,a:0,v:0,delta:0}))]
+ for(let i=0;i<600;i++){
+ let t=i*h,p=rows[i],v=t>=26||mode===3&&t>=9&&t<14?0:.65
+ let k=mode===0&&t>=4&&t<20?.42*Math.sin((t-4)*Math.PI/4):mode===2&&t>=6&&t<14?.30:0
+ let cmd=[[v,Math.atan(L*k)],sense(p[1],p[0]),sense(p[2],p[1])]
+ rows.push(p.map((car,j)=>drive(car,cmd[j])))
+ }
+ return rows
+}
+function gap(p,q){return Math.hypot(p.x-q.x,p.y-q.y)}
+const $=id=>document.getElementById(id),g=$('road').getContext('2d'),colors=['#62e8c4','#ffc356','#76baff'],fmt=x=>x.toFixed(2)
+let rows,i,playing=true,S,X,Y
+function init(){
+ rows=simulate($('scene').selectedIndex);i=0
+ let xs=rows.flat().map(p=>p.x),ys=rows.flat().map(p=>p.y)
+ let x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,b=Math.max(...ys)-y
+ S=Math.min(1100/(w+1),410/(b+1));X=600-S*(x+w/2);Y=250+S*(y+b/2);draw()
+}
+function draw(){
+ g.clearRect(0,0,1200,500);g.fillStyle='#304658'
+ for(let x=X%S;x<1200;x+=S)for(let y=Y%S;y<500;y+=S)g.fillRect(x,y,2,2)
+ let ps=rows[i]
+ $('stats').innerHTML=ps.map((p,j)=>{
+ let col=colors[j];g.strokeStyle=col;g.lineWidth=2;g.beginPath()
+ for(let n=0;n<=i;n++){let q=rows[n][j];g.lineTo(X+S*q.x,Y-S*q.y)}g.stroke()
+ g.save();g.translate(X+S*p.x,Y-S*p.y);g.rotate(-p.a);g.scale(S,S);g.fillStyle=col;g.fillRect(-.1,-.13,.56,.26);g.fillStyle='#274156';g.fillRect(.21,-.11,.09,.22)
+ for(let side of [-1,1])for(let x of [0,L]){
+ g.save();g.translate(x,side*W/2);if(x)g.rotate(-Math.atan2(L*Math.tan(p.delta),L+side*W/2*Math.tan(p.delta)));g.fillStyle='#02090f';g.fillRect(-.075,-.034,.15,.068);g.fillStyle='white';g.fillRect(-.06,-.009,.12,.018);g.restore()}
+ g.restore();g.fillStyle=col;g.font='bold 16px system-ui';g.fillText(j+1,X+S*p.x,Y-S*p.y-19)
+ return '<article><b style="color:'+col+'">'+(j+1)+' 号 · '+(j?'跟随':'领航')+'</b><br>'+fmt(p.v)+' m/s　转角 '+(p.delta/rad).toFixed(1)+'°<br>'+(j?'距前车 '+fmt(gap(p,ps[j-1]))+' m':'按预设路线行驶')+'</article>'
+ }).join('')
+ $('clock').textContent=fmt(i*h)+' / 30 s';$('seek').value=i
+}
+function toggle(v){playing=v;$('play').textContent=v?'暂停':i===600?'重播':'继续'}
+$('play').onclick=()=>{if(i===600)i=0;toggle(!playing)}
+$('reset').onclick=$('scene').onchange=()=>{init();toggle(true)}
+$('seek').oninput=e=>{i=+e.target.value;toggle(false);draw()}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['t_s,id,x_m,y_m,yaw_rad,rear_speed_mps,steer_deg,gap_m',...rows.flatMap((ps,n)=>ps.map((p,j)=>[fmt(n*h),j+1,p.x,p.y,p.a,p.v,p.delta/rad,j?gap(p,ps[j-1]):''].join(',')))].join('\n')]));a.download='convoy-'+$('scene').selectedIndex+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+init();setInterval(()=>{if(playing&&i<600){i++;draw();if(i===600)toggle(false)}},50)
+</script>

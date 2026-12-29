@@ -1,0 +1,7 @@
+scene open completed True last phase triangle_travel duration 36.07
+map occupied cells 0 free cells 6862 sources [1, 2, 3] chosen formation triangle route length 9.606
+min center 1.445 inter-car circle clearance 0.795 obstacle clearance N/A
+final x 9.615 8.431 8.413 triangle error 0.03 0.022 heading error deg 0.66 0.94
+scan stops 0 separation interventions 0 truth samples 1018
+triangle_travel 0.85 36.07 max estimated tracking error 0.06
+No contact event audit. Planning uses initial map; unknown cells are allowed with penalty. Full-beam variant updates map without replanning.

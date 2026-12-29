@@ -1,0 +1,25 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>三车制动验证</title>
+<style>
+body{background:#101b26;color:#ebf3f8;font:15px/1.65 system-ui;max-width:1050px;margin:3% auto;padding:0 3%}article{background:#172736;border:1px solid #344656;border-radius:14px;margin:18px 0;padding:18px;overflow:auto}h1{margin:6px 0;font-size:27px}b{color:#60e2c1}p,small,th{color:#adc2d3}select{background:#263b50;color:white;border:1px solid #486178;border-radius:8px;padding:8px}header{display:flex;gap:16px;align-items:center;flex-wrap:wrap}table{width:100%;white-space:nowrap;text-align:right;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #314455}td:first-child,th:first-child{text-align:left}svg{width:100%;min-width:660px}input{accent-color:#60e2c1;flex:1}
+</style><b>GAZEBO　/　10</b><h1>停车时，车距缩短了多少？</h1>
+<header>速度消息附加延迟<select id=delay><option value=".15">150 ms</option><option value=".30">300 ms</option></select>跟随车辆<select id=car><option value="2">3 号车 · 尾车</option><option value="1">2 号车</option></select></header>
+<article><header><b>后轴间距 · cm</b><span>7 秒开始制动，12 秒下发统一停车指令</span></header><svg viewBox="0 0 950 325" id=graph></svg>
+<header>时间<input type=range id=bar min=5 max=13.8 value=13.5 step=.05><output id=stamp></output></header>
+<table><thead><tr><th>策略</th><th>选中时刻</th><th>巡航间距</th><th>停车间距</th><th>相对停车目标</th><th>末次移动</th></tr></thead><tbody id=body></tbody></table></article>
+<p>表中距离单位为厘米。巡航取 6 至 7 秒均值，停车取 13 至 13.9 秒均值。末次移动为车速最后一次超过 0.01 m/s 的时刻。固定 167.55 cm 组始终以 167.55 cm 为目标，其余三组停车目标为 150 cm。动态目标等于 150 cm 加时间间隔乘以本车速度。</p><small>每种组合仅一次直线试验。采用 Gazebo 世界位姿计算距离，控制器仅用本车传感器和前车速度。图中虚线为 150 cm 参考线。</small>
+<script>
+const data=DATASET,el=id=>document.getElementById(id),colors=['#f9ae78','#c0a6ff','#69b9ff','#56e4ba'];
+function render(){
+let t=+el('bar').value,x=v=>62+96*(v-5),y=v=>12+5*(180-v),svg='',html='';
+function line(a,b,c,d,color,dash=''){svg+='<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>'}
+function label(a,b,s){svg+='<text x="'+a+'" y="'+b+'" fill="#b7cfe2" font-size="15">'+s+'</text>'}
+for(let a=130;a<=180;a+=10){line(62,y(a),916,y(a),a==150?'#eef4f9':'#31455a',a==150?'5 6':'');label(18,y(a)+5,a)}
+for(let a=5;a<14;a++){line(x(a),12,x(a),270,a==7||a==12?'#899baa':'#2b3e50');label(x(a)-5,296,a+'s')}
+data.filter(([r])=>r[0][1]==+el('delay').value).forEach(([rows,z],i)=>{
+let k=+el('car').value,r=rows[k-1],p=z.filter(a=>a[0]>=5),a=p.reduce((a,b)=>Math.abs(a[0]-t)<Math.abs(b[0]-t)?a:b);
+svg+='<polyline fill="none" stroke-width="2.6" stroke="'+colors[i]+'" points="'+p.map(v=>x(v[0])+','+y(100*v[k])).join(' ')+'"/>';
+svg+='<circle r="4" cx="'+x(a[0])+'" cy="'+y(a[k]*100)+'" fill="'+colors[i]+'"/>';
+html+='<tr><td style="color:'+colors[i]+'">'+(r[2]?'动态 '+r[2]+' s':'固定 '+(100*r[3]).toFixed(2))+'</td>'+[a[k]*100,r[5]*100,r[7]*100,r[8],r[14]].map((v,j)=>'<td>'+v.toFixed(2)+(j==4?' s':'')+'</td>').join('')+'</tr>'})
+line(x(t),12,x(t),270,'#fff');el('graph').innerHTML=svg;el('body').innerHTML=html;el('stamp').textContent=t.toFixed(2)+' s'}
+for(let id of ['car','delay','bar'])el(id).oninput=render;render()
+</script></html>

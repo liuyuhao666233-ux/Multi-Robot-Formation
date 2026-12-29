@@ -1,0 +1,17 @@
+run.EMdncn lidar circle 4 yaw 360.13 closure 0.18
+run.EMdncn 2 N 681 gap MAE 0.0225 worst 0.0778 scan max age 0.129
+run.EMdncn 3 N 681 gap MAE 0.023 worst 0.0734 scan max age 0.125
+run.ReM59K history circle 4 yaw 360.12 closure 0.18
+run.WDM02o imu circle 4 yaw 360.05 closure 0.176
+run.bm3xIQ history eight 4 yaw 359.77 closure 0.19
+run.bm3xIQ history eight 22 yaw -360.24 closure 0.439
+run.kWUzfF 2 N 801 gap MAE 0.0241 worst 0.0533 scan max age 0.069
+run.kWUzfF 3 N 801 gap MAE 0.0245 worst 0.0805 scan max age 0.109
+run.syvw6B lidar eight 4 yaw 360.2 closure 0.181
+run.syvw6B lidar eight 22 yaw -360.61 closure 0.438
+run.syvw6B 2 N 1041 gap MAE 0.0238 worst 0.117 scan max age 0.185
+run.syvw6B 3 N 1041 gap MAE 0.0239 worst 0.0736 scan max age 0.117
+run.uG23y4 2 N 681 gap MAE 0.0232 worst 0.0564 scan max age 0.101
+run.uG23y4 3 N 681 gap MAE 0.0235 worst 0.0784 scan max age 0.123
+run.ztnTkz imu eight 4 yaw 360.02 closure 0.183
+run.ztnTkz imu eight 22 yaw -360.74 closure 0.438

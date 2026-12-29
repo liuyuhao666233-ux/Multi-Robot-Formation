@@ -1,0 +1,6 @@
+Web server http://127.0.0.1:8765
+[INFO] [1798368442.832745126] [formation_v3]: car1 first fix: 0.000,-0.000
+[INFO] [1798368442.833231778] [formation_v3]: car2 first fix: -1.200,0.850
+[INFO] [1798368442.833501140] [formation_v3]: car3 first fix: -1.200,-0.850
+[INFO] [1798368515.943560544] [formation_v3]: triangle_travel t=0.00
+[INFO] [1798368549.890539614] [formation_v3]: done t=31.45

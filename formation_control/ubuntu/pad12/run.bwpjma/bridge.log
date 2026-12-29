@@ -1,0 +1,62 @@
+[INFO] [1798449449.687289860] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car1/imu (ignition.msgs.IMU) -> /car1/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[INFO] [1798449449.688321619] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/car1/cmd_vel (geometry_msgs/msg/Twist) -> /car1/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[INFO] [1798449449.688694419] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car1/odom (ignition.msgs.Odometry) -> /car1/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[INFO] [1798449449.689333031] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car2/imu (ignition.msgs.IMU) -> /car2/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[INFO] [1798449449.689498407] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/car2/cmd_vel (geometry_msgs/msg/Twist) -> /car2/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[INFO] [1798449449.689668221] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car2/odom (ignition.msgs.Odometry) -> /car2/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[INFO] [1798449449.689793607] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car3/imu (ignition.msgs.IMU) -> /car3/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[INFO] [1798449449.689926965] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/car3/cmd_vel (geometry_msgs/msg/Twist) -> /car3/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[INFO] [1798449449.690151135] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car3/odom (ignition.msgs.Odometry) -> /car3/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[INFO] [1798449449.690413585] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car4/imu (ignition.msgs.IMU) -> /car4/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[INFO] [1798449449.690673830] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/car4/cmd_vel (geometry_msgs/msg/Twist) -> /car4/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[INFO] [1798449449.690832291] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car4/odom (ignition.msgs.Odometry) -> /car4/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[INFO] [1798449449.690962036] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car5/imu (ignition.msgs.IMU) -> /car5/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[INFO] [1798449449.691138049] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/car5/cmd_vel (geometry_msgs/msg/Twist) -> /car5/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[INFO] [1798449449.691290996] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car5/odom (ignition.msgs.Odometry) -> /car5/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[INFO] [1798449449.691426536] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car2/scan (ignition.msgs.LaserScan) -> /car2/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[INFO] [1798449449.691670933] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car3/scan (ignition.msgs.LaserScan) -> /car3/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[INFO] [1798449449.691820177] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car4/scan (ignition.msgs.LaserScan) -> /car4/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[INFO] [1798449449.691947919] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/car5/scan (ignition.msgs.LaserScan) -> /car5/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[INFO] [1798449452.923594637] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable
+Exception sending a multicast message:Network is unreachable

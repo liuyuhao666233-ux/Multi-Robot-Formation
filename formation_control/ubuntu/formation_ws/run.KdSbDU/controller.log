@@ -1,0 +1,10 @@
+[INFO] [1797329624.993878376] [formation_v3]: car1 first fix: 0.000,-0.000
+[INFO] [1797329624.994280415] [formation_v3]: car2 first fix: -1.200,0.850
+[INFO] [1797329624.994478276] [formation_v3]: car3 first fix: -1.200,-0.850
+[INFO] [1797329625.018174063] [formation_v3]: triangle_straight t=0.00
+[INFO] [1797329635.068069120] [formation_v3]: triangle_turn t=10.06
+[INFO] [1797329645.068019071] [formation_v3]: to_column t=20.06
+[INFO] [1797329669.067995272] [formation_v3]: column t=44.06
+[INFO] [1797329679.068130296] [formation_v3]: to_line t=54.06
+[INFO] [1797329713.068185063] [formation_v3]: line t=88.06
+[INFO] [1797329725.067938247] [formation_v3]: done t=100.06

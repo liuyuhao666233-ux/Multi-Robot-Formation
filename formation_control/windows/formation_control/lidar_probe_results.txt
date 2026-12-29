@@ -1,0 +1,8 @@
+car1: 360 beams, angle [-3.142,3.142], 16 finite returns
+car2: 360 beams, angle [-3.142,3.142], 10 finite returns
+car3: 360 beams, angle [-3.142,3.142], 10 finite returns
+car1: frames=25, obstacle range median=2.602m
+car2: frames=25, obstacle range median=3.889m
+car3: frames=25, obstacle range median=3.889m
+leader expected 2.60m, measured 2.602m
+LIDAR_PROBE_PASS True

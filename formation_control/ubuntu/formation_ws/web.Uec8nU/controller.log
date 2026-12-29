@@ -1,0 +1,11 @@
+Web server http://127.0.0.1:8765
+[INFO] [1798368859.844713082] [formation_v3]: car2 first fix: -1.200,0.850
+[INFO] [1798368859.845249086] [formation_v3]: car3 first fix: -1.200,-0.850
+[INFO] [1798368859.846067648] [formation_v3]: car1 first fix: 0.000,-0.000
+[INFO] [1798369305.051541794] [formation_v3]: rear_back t=0.00
+[INFO] [1798369313.495270319] [formation_v3]: front_center t=8.47
+[INFO] [1798369326.395292981] [formation_v3]: rear_center t=21.39
+[INFO] [1798369342.445338051] [formation_v3]: convoy t=37.43
+[INFO] [1798369397.295051466] [formation_v3]: restore_front t=92.24
+[INFO] [1798369410.745244458] [formation_v3]: restore_rear t=105.67
+[INFO] [1798369421.095341444] [formation_v3]: done t=116.04

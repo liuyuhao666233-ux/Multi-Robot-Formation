@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>局部编队 · 路线对照</title><style>body{font:16px system-ui;background:#0a1725;color:#eef7fa;margin:3% auto;width:94%;max-width:1300px}button,select{background:#27516b;color:white;padding:10px 18px;border:0;border-radius:6px;margin-right:10px}canvas{width:100%;background:#12283a;border-radius:12px}input{width:65%;accent-color:#62dec0}main{display:flex;gap:14px;flex-wrap:wrap}article{flex:1;min-width:310px}small{color:#abc6da}b{color:#7ce9d2}</style>
+<h2>局部激光雷达与速度转向联合控制　<small>Gazebo 世界位姿回放</small></h2><select><option value=corner>连续直角弯</option><option value=circle>圆形</option><option value=eight>8 字形</option><option value=random selected>随机曲线 · 37</option></select><button>重播</button><input type=range min=0 step=.1><output></output>
+<p style="color:#68e5ba">1 号领航　<span style="color:#ffc45f">2 号跟随</span>　<span style="color:#86afff">3 号跟随</span></p><main></main><p id="note"></p><small>统计从参考时间第 5 秒开始，至最后一次计划转向结束后 11 个参考秒。轨迹偏差按过去 10 秒的领航车轨迹计算。各组合展示一次完整运行，随机路线另有两次观测超时中断，未纳入误差统计，统计窗口按参考进度匹配。回放按仿真时间同步。</small>
+<script>
+const all=DATASET,s=document.querySelector('input'),sel=document.querySelector('select'),main=document.querySelector('main')
+let cards,timer
+function init(){clearInterval(timer);main.replaceChildren()
+let runs=all.filter(([a])=>a[0]===sel.value).sort(([a],[b])=>['joint','fusion'].indexOf(a[1])-['joint','fusion'].indexOf(b[1]))
+let base=runs.find(v=>v[0][1]==='joint'),hist=runs.find(v=>v[0][1]==='fusion')
+if(base&&hist){
+let diff=(hist[0][4]-base[0][4])*100, gap=(hist[0][5]-base[0][5])*100
+document.querySelector('#note').textContent='局部雷达相对共享坐标　尾车峰值偏差 '+(diff>0?'+':'')+diff.toFixed(1)+' cm　最大车距误差 '+(gap>0?'+':'')+gap.toFixed(1)+' cm'}
+let points=runs.flatMap(([,r])=>r),xs=points.flatMap(p=>[p[2],p[5],p[8]]),ys=points.flatMap(p=>[p[3],p[6],p[9]]),x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y,k=Math.min(610/(w+1),480/(h+1))
+s.max=Math.ceil(Math.max(...points.map(p=>p[0])));s.value=s.max
+cards=runs.map(([a,r])=>{let box=document.createElement('article');main.append(box);box.innerHTML='<h3>'+({history:'固定回溯 0.82 m',fixed47:'固定回溯 0.47 m',joint:'第七轮 · 共享坐标',fusion:'第八轮 · 局部激光雷达'})[a[1]]+'</h3><canvas width=680 height=540></canvas><p>尾车最大轨迹偏差 <b>'+(a[4]*100).toFixed(1)+' cm</b></p><p>最大车距误差 <b>'+(a[5]*100).toFixed(1)+' cm</b></p><small>'+a[2]+'</small>';if(a[1]==='fusion'){let p=document.createElement('p');p.textContent='测距平均绝对误差　2 号 '+(a[11]*100).toFixed(2)+' cm · 3 号 '+(a[15]*100).toFixed(2)+' cm';box.append(p)}let status=document.createElement("small");box.append(status);let line=document.createElement('p');box.append(line);let c=box.querySelector('canvas').getContext('2d');return ()=>{c.clearRect(0,0,680,540);c.fillStyle='#97adbf';c.fillRect(22,510,k,2);c.font='16px system-ui';c.fillText('1 m',22,502)
+let cur=r.findLast(v=>v[0]<=+s.value)||r[0];line.textContent='领航车轮速 '+cur[12].toFixed(2)+' m/s　全队最后移动 '+a[8].toFixed(1)+' s　行程 '+a[7].toFixed(2)+' m';status.textContent='当前间距　'+[5,8].map(j=>Math.hypot(cur[j]-cur[j-3],cur[j+1]-cur[j-2]).toFixed(2)+' m').join(' / ')
+for(let j of [2,1,0]){let X,Y,A;c.lineWidth=2.5;c.strokeStyle=c.fillStyle=['#68e5ba','#ffc45f','#86afff'][j];c.beginPath();for(let p of r){if(p[0]>+s.value)break;X=340+k*(p[2+j*3]-x-w/2);Y=270-k*(p[3+j*3]-y-h/2);A=p[4+j*3];c.lineTo(X,Y)}c.stroke();c.save();c.translate(X,Y);c.rotate(-A);c.beginPath();c.moveTo(13,0);c.lineTo(-8,-7);c.lineTo(-5,0);c.lineTo(-8,7);c.fill();c.restore()}}});draw()}
+function draw(){cards.forEach(f=>f());document.querySelector('output').textContent=s.value+' s'}
+sel.onchange=init;s.oninput=()=>{clearInterval(timer);draw()};document.querySelector('button').onclick=()=>{clearInterval(timer);s.value=0;timer=setInterval(()=>{s.value=+s.value+.1;draw();if(+s.value>=+s.max)clearInterval(timer)},50)};init()</script>

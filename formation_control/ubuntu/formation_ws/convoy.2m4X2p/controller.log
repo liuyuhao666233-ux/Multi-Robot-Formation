@@ -1,0 +1,11 @@
+[INFO] [1797335086.740412562] [formation_v3]: car1 first fix: 0.000,-0.000
+[INFO] [1797335086.742373667] [formation_v3]: car2 first fix: -1.200,0.850
+[INFO] [1797335086.743269104] [formation_v3]: car3 first fix: -1.200,-0.850
+[INFO] [1797335086.767923233] [formation_v3]: scan-derived local bounds (2.602061533416952, 2.8974813578074206, -0.3825355883876228, 0.38253541686010156); route length 11.742m
+[INFO] [1797335086.768323439] [formation_v3]: rear_back t=0.00
+[INFO] [1797335094.917805480] [formation_v3]: front_center t=8.13
+[INFO] [1797335106.815998565] [formation_v3]: rear_center t=19.99
+[INFO] [1797335122.065742347] [formation_v3]: convoy t=35.26
+[INFO] [1797335174.215797152] [formation_v3]: restore_front t=87.38
+[INFO] [1797335187.266057219] [formation_v3]: restore_rear t=100.40
+[INFO] [1797335197.416073180] [formation_v3]: done t=110.57

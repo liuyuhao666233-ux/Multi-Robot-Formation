@@ -1,0 +1,4 @@
+mode stress completed False duration 6.15 truth samples 171
+min center 0.872 circle clearance 0.223 guard scaled samples 92 fully stopped samples 68
+first scaling t 1.6 last scaling t 6.15
+No contact event audit; sample-based conservative clearance only.

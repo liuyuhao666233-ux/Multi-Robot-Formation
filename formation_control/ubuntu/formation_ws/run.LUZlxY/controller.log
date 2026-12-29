@@ -1,0 +1,5 @@
+[INFO] [1797329741.528189579] [formation_v3]: car1 first fix: 0.000,-0.000
+[INFO] [1797329741.528709068] [formation_v3]: car2 first fix: -1.200,0.850
+[INFO] [1797329741.528990355] [formation_v3]: car3 first fix: -1.200,-0.850
+[INFO] [1797329741.577766924] [formation_v3]: stress t=0.00
+[ERROR] [1797329747.777851747] [formation_v3]: Estimated separation guard 0.873
