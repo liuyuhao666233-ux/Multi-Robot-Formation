@@ -18,3 +18,5 @@
 - [数据清单及排除范围](formation_control/docs/归档清单.md)
 - [实验复核与话题约定](experiments/gazebo-baseline.md)
 - 主运行目录为 formation_control/ubuntu/pad12。请不要把历史脚本中的原机路径当作本机现成配置。
+
+- [三车回列里程计诊断、修复与验证](experiments/trio-odometry.md)
