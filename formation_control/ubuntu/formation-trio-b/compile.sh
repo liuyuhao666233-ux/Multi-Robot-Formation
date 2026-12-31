@@ -1,0 +1,1 @@
+g++ -std=c++17 -fPIC -shared pose.cc -o libRecorder.so -I/usr/include/ignition/cmake2 -I/usr/include/ignition/gazebo6 -I/usr/include/ignition/math6 -I/usr/include/ignition/common4 -I/usr/include/ignition/plugin1 -I/usr/include/ignition/utils1 -I/usr/include/ignition/msgs8 -I/usr/include/ignition/transport11 -I/usr/include/ignition/sdformat12 -lignition-gazebo6 -lignition-plugin1

@@ -1,0 +1,1 @@
+for i in zig gate mix stop offset;do (cd $i; bash batch >log 2>&1) & done; wait

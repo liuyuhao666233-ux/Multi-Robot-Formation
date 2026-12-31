@@ -1,0 +1,2 @@
+# Speed feedforward A/B experiment
+Isolated copy. A: all cars use constant leader speed; B: followers use geometric tangent-speed feedforward sqrt((V-w*y)^2+(w*x)^2). Identical angular control, same route and 100 Hz. Shapes: horizontal (dx=0), triangle (dx=-1.5). Run `bash batch_ff.sh`, score with `python3 score_ff.py`.

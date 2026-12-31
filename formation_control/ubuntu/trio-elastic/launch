@@ -1,0 +1,1 @@
+for i in side assist box empty wall; do (cd $i; bash batch >log 2>&1) & done; wait

@@ -1,0 +1,63 @@
+from plan import *
+import rclpy,sys,time,csv
+from nav_msgs.msg import Odometry
+from sensor_msgs.msg import Imu
+from geometry_msgs.msg import Twist
+from rclpy.qos import qos_profile_sensor_data
+rclpy.init()
+node=rclpy.create_node("trio_gazebo")
+pub=[node.create_publisher(Twist,f'/car{i}/cmd_vel',1) for i in (1,2,3)]
+import os,bisect
+from front import FrontOdom
+sensor=None
+gyro={};initial=offsets(float(os.environ['DX']))
+pos=[list(q) for q in initial];prevdist=None
+stamps={}; prev={};dist=[0.,0.,0.]
+yaw={}
+def tick(i,msg):
+    pt=msg.pose.pose.position
+    xy=pt.x,pt.y
+    if i in prev:dist[i-1]+=m.dist(xy,prev[i])
+    prev[i]=xy
+    ts=msg.header.stamp
+    stamps[i]=ts.sec+ts.nanosec*1e-9
+subs=[node.create_subscription(Odometry,f'/car{i}/odom',lambda msg,i=i:tick(i,msg),qos_profile_sensor_data) for i in (1,2,3)]
+def heading(i,msg):
+    gyro[i]=msg.angular_velocity.z; q=msg.orientation; yaw[i]=2*m.atan2(q.z,q.w)
+subs.extend(node.create_subscription(Imu,f"/car{i}/imu",lambda msg,i=i:heading(i,msg),qos_profile_sensor_data) for i in (1,2,3))
+start=time.monotonic(); t0=None; last=-1
+try:
+ with open(sys.argv[1]+'/clock.csv','w') as f, open(sys.argv[1]+'/signals.csv','w') as log:
+    while time.monotonic()-start<200:
+        rclpy.spin_once(node,timeout_sec=.1)
+        if len(yaw)<3 or len(stamps)<3 or not all(p.get_subscription_count() for p in pub):continue
+        now=min(stamps.values())
+        if t0 is None:t0=now+1.
+        t=now-t0
+        if t<0 or t<=last:continue
+        if t>=T:break
+        last=t
+        if sensor is None:sensor=FrontOdom(sys.argv[1]+'/truth.csv.wheel')
+        ds=sensor.update(now)
+        if prevdist is None:prevdist=ds
+        for i,p in enumerate(pub):
+            x,y=initial[i];h=yaw[i+1]
+            pos[i][0]+=(ds[i]-prevdist[i])*m.cos(h)
+            pos[i][1]+=(ds[i]-prevdist[i])*m.sin(h)
+            a,v,w=ref(t,x,y)
+            wp=ref(t+.02,x,y)[2];wm=ref(t-.02,x,y)[2]
+            # approx inverse of steering servo, plus yaw/rate damping
+            vdot=(ref(t+.02,x,y)[1]-ref(t-.02,x,y)[1])/.04
+            ff=w+((wp-wm)/.04-w*vdot/v)/(1+(L*w/v)**2)
+            desired=ff+3.5*m.remainder(a-h,2*m.pi)+1.8*(w-gyro[i+1])
+            limit=v*m.tan(.48)/L
+            cmd=Twist();cmd.linear.x=v;cmd.angular.z=max(-limit,min(limit,desired));p.publish(cmd)
+            print(t,i+1,v,cmd.angular.z,a,h,ds[i],*pos[i],sep=',',file=log)
+        prevdist=ds
+        print(t,now,sep=',',file=f,flush=True)
+    if last<T-.1: raise RuntimeError('simulation stalled')
+finally:
+ for _ in range(8):
+    for p in pub:p.publish(Twist())
+    time.sleep(.025)
+ node.destroy_node();rclpy.shutdown()

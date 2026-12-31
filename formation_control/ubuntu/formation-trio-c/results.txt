@@ -1,0 +1,20 @@
+run.0iumNC S 51.0
+run.1noIUb D 51.800000000000004
+run.C9s0Ux S 51.0
+run.CQnrBd D 51.800000000000004
+run.XGpaot C 51.0
+run.w13WDT C 51.0
+run.0iumNC S (100.0, 0.010000000000008669)
+run.1noIUb D (100.0, 0.010000000000008669)
+run.C9s0Ux S (100.0, 0.010000000000008669)
+run.CQnrBd D (100.0, 0.010000000000008669)
+run.XGpaot C (100.0, 0.010000000000008669)
+run.w13WDT C (100.0, 0.010000000000008669)
+../formation-trio-b/run.g2jSxn cm before | final half | full mean peak holdpeak | gap m 3.599 3.221 3.198 7.407 3.081 3.214 3.197 10.377 3.115 10.38 10.38 0.8964
+../formation-trio-b/run.q8xEvm cm before | final half | full mean peak holdpeak | gap m 3.595 3.228 3.207 7.382 3.081 3.221 3.207 10.322 3.115 10.325 10.325 0.8966
+run.0iumNC cm before | final half | full mean peak holdpeak | gap m 3.587 1.115 0.136 4.67 1.158 0.155 0.032 3.904 1.151 6.625 6.625 0.9
+run.1noIUb cm before | final half | full mean peak holdpeak | gap m 3.577 1.769 0.167 4.72 1.681 0.164 0.037 4.785 1.179 7.003 7.003 0.9
+run.C9s0Ux cm before | final half | full mean peak holdpeak | gap m 3.577 1.136 0.14 4.684 1.173 0.159 0.034 3.892 1.153 6.638 6.638 0.9
+run.CQnrBd cm before | final half | full mean peak holdpeak | gap m 3.571 1.78 0.184 4.731 1.693 0.177 0.032 4.756 1.181 7.0 7.0 0.9
+run.XGpaot cm before | final half | full mean peak holdpeak | gap m 3.578 1.774 0.137 4.722 1.685 0.131 0.042 4.327 1.133 5.672 5.282 0.9
+run.w13WDT cm before | final half | full mean peak holdpeak | gap m 3.58 1.803 0.179 4.73 1.717 0.178 0.026 4.376 1.14 5.68 5.274 0.9

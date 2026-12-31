@@ -1,0 +1,1 @@
+for i in box right side wall empty; do (cd $i; bash batch >log 2>&1) & done; wait

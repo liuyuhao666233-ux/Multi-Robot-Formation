@@ -1,0 +1,14 @@
+set -e
+export SEED=30124
+for CM in 0.5 1 2 5; do
+ export CM
+ for DX in -1.5 0; do
+ export DX
+ python3 spawn.py "$DX"
+ timeout -k 6 165 bash run.sh
+ out=$(cat current)
+ echo "$DX" > "$out/dx"
+ echo "$CM" > "$out/mode"
+ echo "$CM $DX $out"
+ done
+done

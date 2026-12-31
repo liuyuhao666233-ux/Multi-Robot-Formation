@@ -1,6 +1,6 @@
 # Multi-Robot-Formation · 小车编队实验
 
-宿舍台式机负责 Gazebo 仿真，笔记本负责算法分析、代码审查与结果复核。当前仅有协作模板，尚未导入仿真项目。
+宿舍台式机负责 Gazebo 仿真，笔记本负责算法分析、代码审查与结果复核。仿真代码已导入。
 
 ## 从这里开始
 1. 阅读 [协作约定](AGENTS.md) 和 [交接记录](HANDOVER.md)。
@@ -15,3 +15,5 @@
 ## 2026-12-29 导入基线
 
 上文为建库时的约定。当前分支已经导入 [编队工程](formation_control/README.md)。接手请读 [中文交接文档](formation_control/docs/交接文档.md) 和 [五车实验复核](experiments/gazebo-baseline.md)。仅用于仿真。
+
+最新三车仿真入口见 [三车编队更新](formation_control/docs/三车编队更新.md)。

@@ -17,3 +17,7 @@ id_rsa
 *.db3
 *.mcap
 *.mp4
+
+libRecorder.so
+/formation_control/ubuntu/trio-*/**/run.??????/
+/formation_control/ubuntu/formation-trio-*/**/run.??????/
